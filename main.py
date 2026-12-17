@@ -10,11 +10,10 @@ ENTRY = (
 
 
 def main() -> None:
-    # The gate reads /output/entry.txt as UTF-8, 1-200 characters, one line.
+    # Gate: /output/entry.txt, UTF-8, 1-200 characters, exactly one line.
     assert 1 <= len(ENTRY) <= 200
     assert "\n" not in ENTRY
     os.makedirs("/output", exist_ok=True)
-    os.chmod("/output", 0o755)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
     os.chmod("/output/entry.txt", 0o644)
